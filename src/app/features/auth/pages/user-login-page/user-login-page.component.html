@@ -1,0 +1,106 @@
+<main class="login-page">
+  <section class="login-shell" aria-labelledby="login-title">
+    <a class="back-link" routerLink="/">Back to home</a>
+
+    <div class="login-copy">
+      <p class="eyebrow">Account access</p>
+      <h1 id="login-title">Sign in with an authentication code</h1>
+      <p>Choose email or phone, receive a short-lived code, and enter it to access your account.</p>
+    </div>
+
+    @if (submitError(); as error) {
+      <section class="status-message status-error" aria-live="assertive">
+        <h2>Could not continue login</h2>
+        <p>{{ error.message }}</p>
+
+        @if (error.retryAfterSeconds) {
+          <p>Try again in {{ error.retryAfterSeconds }} seconds.</p>
+        }
+
+        @if (hasFieldErrors()) {
+          <ul>
+            @for (detail of error.details; track detail.field) {
+              <li>{{ detail.field }}: {{ detail.message }}</li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    @if (step() === 'REQUEST_CODE') {
+      <form class="login-form" [formGroup]="requestCodeForm" (ngSubmit)="requestCode()" novalidate>
+        <fieldset class="method-fieldset">
+          <legend>Where should we send the code?</legend>
+
+          <label class="radio-option">
+            <input type="radio" formControlName="method" value="EMAIL" />
+            Email
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" formControlName="method" value="PHONE" />
+            Phone
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label for="login-identifier">Email or phone</label>
+          <input
+            id="login-identifier"
+            type="text"
+            formControlName="identifier"
+            autocomplete="username"
+            aria-describedby="login-identifier-error"
+          />
+          <p id="login-identifier-error" class="field-error">
+            {{ requestCodeFieldError('identifier') }}
+          </p>
+        </div>
+
+        <button class="submit-button" type="submit" [disabled]="isRequestingCode()">
+          {{ isRequestingCode() ? 'Sending code...' : 'Send authentication code' }}
+        </button>
+      </form>
+    }
+
+    @if (step() === 'VERIFY_CODE') {
+      <form class="login-form" [formGroup]="verifyCodeForm" (ngSubmit)="verifyCode()" novalidate>
+        <section class="status-message status-info" aria-live="polite">
+          <h2>Code requested</h2>
+          <p>Enter the 6-digit code before it expires.</p>
+        </section>
+
+        <div class="field">
+          <label for="authentication-code">Authentication code</label>
+          <input
+            id="authentication-code"
+            type="text"
+            inputmode="numeric"
+            formControlName="code"
+            autocomplete="one-time-code"
+            aria-describedby="authentication-code-error"
+          />
+          <p id="authentication-code-error" class="field-error">
+            {{ verifyCodeFieldError('code') }}
+          </p>
+        </div>
+
+        <div class="form-actions">
+          <button class="submit-button" type="submit" [disabled]="isVerifyingCode()">
+            {{ isVerifyingCode() ? 'Verifying code...' : 'Verify code' }}
+          </button>
+          <button class="secondary-button" type="button" (click)="changeIdentifier()">
+            Change email or phone
+          </button>
+        </div>
+      </form>
+    }
+
+    @if (step() === 'AUTHENTICATED') {
+      <section class="status-message status-success" aria-live="polite">
+        <h2>Signed in</h2>
+        <p>Your access token was created successfully.</p>
+      </section>
+    }
+  </section>
+</main>

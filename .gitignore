@@ -10,6 +10,16 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+pnpm-debug.log
+yarn-debug.log
+.npm/
+.pnpm-store/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
 
 # IDEs and editors
 .idea/
@@ -31,14 +41,25 @@ yarn-error.log
 
 # Miscellaneous
 /.angular/cache
+.angular-server.log
+.angular-server.err
 .sass-cache/
 /connect.lock
 /coverage
+/playwright-report
+/test-results
 /libpeerconnection.log
 testem.log
 /typings
 __screenshots__/
 
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.template
+
 # System files
 .DS_Store
 Thumbs.db
+desktop.ini

@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  color: #1f2933;
+}
+
+.sign-up-page {
+  min-height: 100dvh;
+  background: #f7faf7;
+  padding: 1rem;
+}
+
+.sign-up-shell {
+  display: grid;
+  width: min(100%, 42rem);
+  gap: 1.25rem;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+
+.back-link {
+  width: fit-content;
+  color: #174f41;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #256f5b;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.sign-up-copy h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.sign-up-copy p {
+  margin: 1rem 0 0;
+  color: #5f6f7a;
+  line-height: 1.6;
+}
+
+.sign-up-form,
+.status-message {
+  border: 1px solid #dce7df;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  box-shadow: 0 1rem 2.5rem rgba(31, 41, 51, 0.08);
+}
+
+.sign-up-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  font-weight: 800;
+}
+
+.field input {
+  min-height: 2.75rem;
+  width: 100%;
+  border: 1px solid #b7c8be;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  color: #1f2933;
+  font: inherit;
+}
+
+.field input:focus {
+  border-color: #256f5b;
+  outline: 3px solid rgba(242, 184, 75, 0.55);
+  outline-offset: 2px;
+}
+
+.field-error {
+  min-height: 1.25rem;
+  margin: 0;
+  color: #9f1d1d;
+  font-size: 0.875rem;
+}
+
+.submit-button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #256f5b;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.status-message {
+  padding: 1rem;
+}
+
+.status-message h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.status-message p,
+.status-message ul {
+  margin: 0;
+  color: #5f6f7a;
+}
+
+.status-error {
+  border-color: #f0b3b3;
+}
+
+.status-success {
+  border-color: #a7d7bf;
+}
+
+@media (min-width: 48rem) {
+  .sign-up-page {
+    padding: 2rem;
+  }
+
+  .sign-up-shell {
+    padding-top: 3rem;
+  }
+
+  .sign-up-form {
+    /* O grid passa a usar duas colunas somente quando ha largura suficiente para manter leitura confortavel. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.5rem;
+  }
+
+  .field:first-child,
+  .submit-button {
+    grid-column: 1 / -1;
+  }
+}

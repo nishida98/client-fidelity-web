@@ -1,0 +1,101 @@
+<main class="sign-up-page">
+  <section class="sign-up-shell" aria-labelledby="sign-up-title">
+    <a class="back-link" routerLink="/">Back to home</a>
+
+    <div class="sign-up-copy">
+      <p class="eyebrow">Commerce account</p>
+      <h1 id="sign-up-title">Create your commerce account</h1>
+      <p>Register the business that will manage customers, purchases, and loyalty rewards.</p>
+    </div>
+
+    @if (createdCommerce(); as commerce) {
+      <section class="status-message status-success" aria-live="polite">
+        <h2>Account created</h2>
+        <p>{{ commerce.name }} was registered successfully.</p>
+      </section>
+    }
+
+    @if (submitError(); as error) {
+      <section class="status-message status-error" aria-live="assertive">
+        <h2>Could not create account</h2>
+        <p>{{ error.message }}</p>
+
+        @if (hasFieldErrors()) {
+          <ul>
+            @for (detail of error.details; track detail.field) {
+              <li>{{ detail.field }}: {{ detail.message }}</li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    <form class="sign-up-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="commerce-name">Business name</label>
+        <input
+          id="commerce-name"
+          type="text"
+          formControlName="name"
+          autocomplete="organization"
+          aria-describedby="commerce-name-error"
+        />
+        <p id="commerce-name-error" class="field-error">{{ fieldError('name') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="contact-name">Contact name</label>
+        <input
+          id="contact-name"
+          type="text"
+          formControlName="contactName"
+          autocomplete="name"
+          aria-describedby="contact-name-error"
+        />
+        <p id="contact-name-error" class="field-error">{{ fieldError('contactName') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="commerce-email">Email</label>
+        <input
+          id="commerce-email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          aria-describedby="commerce-email-error"
+        />
+        <p id="commerce-email-error" class="field-error">{{ fieldError('email') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="commerce-phone">Phone</label>
+        <input
+          id="commerce-phone"
+          type="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          aria-describedby="commerce-phone-error"
+        />
+        <p id="commerce-phone-error" class="field-error">{{ fieldError('phone') }}</p>
+      </div>
+
+      <div class="field">
+        <label for="commerce-cnpj">CNPJ</label>
+        <input
+          id="commerce-cnpj"
+          type="text"
+          inputmode="numeric"
+          formControlName="governmentIdentifier"
+          aria-describedby="commerce-cnpj-error"
+        />
+        <p id="commerce-cnpj-error" class="field-error">
+          {{ fieldError('governmentIdentifier') }}
+        </p>
+      </div>
+
+      <button class="submit-button" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Creating account...' : 'Create commerce account' }}
+      </button>
+    </form>
+  </section>
+</main>
